@@ -700,7 +700,7 @@ button:focus {
 }
 
 /* ==========================================================================
-  6. Features Section Style
+  6. Présentation Section Style
    ========================================================================== */
 #features {
   background: url(../img/bg1.jpg) fixed no-repeat;
@@ -711,7 +711,7 @@ button:focus {
 }
 
 #features .section-title {
-  color: #fff;
+  color: #13216e;
 }
 
 #features .section-subtitle {
@@ -733,7 +733,7 @@ button:focus {
 }
 
 #features .box-item .icon {
-  border: 1px solid #61D2B4;
+  border: 1px solid #081563;
   text-align: center;
   float: left;
   -webkit-transition: all 0.2s linear;
@@ -743,7 +743,7 @@ button:focus {
 }
 
 #features .box-item .icon i {
-  color: #61D2B4;
+  color: #0c1750;
   font-size: 24px;
   line-height: 60px;
   -webkit-transition: all 0.2s linear;
@@ -757,7 +757,7 @@ button:focus {
 }
 
 #features .box-item .text h4 {
-  color: #61D2B4;
+  color: #fdfdfd;
   font-weight: 700;
   font-size: 16px;
   text-transform: uppercase;
@@ -770,7 +770,7 @@ button:focus {
 }
 
 #features .box-item:hover .icon {
-  background: #61D2B4;
+  background: #1e319c;
 }
 
 #features .box-item:hover .icon i {
@@ -781,6 +781,7 @@ button:focus {
   position: absolute;
   bottom: -120px;
 }
+
 
 /* ==========================================================================
   7. Video promo Style
