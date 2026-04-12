@@ -2,7 +2,7 @@ $("#contactForm").validator().on("submit", function (event) {
     if (event.isDefaultPrevented()) {
         // handle the invalid form...
         formError();
-        submitMSG(false, "Did you fill in the form properly?");
+        submitMSG(false, "Veuillez remplir le formulaire correctement.");
     } else {
         // everything looks good!
         event.preventDefault();
@@ -11,45 +11,60 @@ $("#contactForm").validator().on("submit", function (event) {
 });
 
 
-function submitForm(){
+function submitForm() {
     // Initiate Variables With Form Content
     var name = $("#name").val();
+    var company = $("#company").val();
     var email = $("#email").val();
-    var msg_subject = $("#msg_subject").val();
+    var phone = $("#phone").val();
     var message = $("#message").val();
 
+    var submitBtn = $("#submit");
+    var originalBtnText = submitBtn.text();
+
+    // Disable button and show sending status
+    submitBtn.prop("disabled", true).text("Envoi en cours...");
 
     $.ajax({
         type: "POST",
         url: "php/form-process.php",
-        data: "name=" + name + "&email=" + email + "&msg_subject=" + msg_subject + "&message=" + message,
-        success : function(text){
-            if (text == "success"){
+        data: "name=" + name + "&company=" + company + "&email=" + email + "&phone=" + phone + "&message=" + message,
+        success: function (text) {
+            if (text == "success") {
                 formSuccess();
             } else {
                 formError();
-                submitMSG(false,text);
+                submitMSG(false, text);
             }
+            // Re-enable button
+            submitBtn.prop("disabled", false).text(originalBtnText);
+        },
+        error: function () {
+            formError();
+            submitMSG(false, "Erreur réseau. Veuillez réessayer.");
+            submitBtn.prop("disabled", false).text(originalBtnText);
         }
     });
 }
 
-function formSuccess(){
+function formSuccess() {
     $("#contactForm")[0].reset();
-    submitMSG(true, "Message Submitted!")
+    submitMSG(true, "Message envoyé avec succès !");
 }
 
-function formError(){
-    $("#contactForm").removeClass().addClass('shake animated').one('webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', function(){
+function formError() {
+    $("#contactForm").removeClass().addClass('shake animated').one('webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', function () {
         $(this).removeClass();
     });
 }
 
-function submitMSG(valid, msg){
-    if(valid){
-        var msgClasses = "h3 text-center tada animated text-success";
+function submitMSG(valid, msg) {
+    var msgClasses;
+    if (valid) {
+        msgClasses = "h4 text-center tada animated text-success mt-3";
     } else {
-        var msgClasses = "h3 text-center text-danger";
+        msgClasses = "h4 text-center text-danger mt-3";
     }
-    $("#msgSubmit").removeClass().addClass(msgClasses).text(msg);
+    // Update content and ensure it's visible by removing 'hidden' if present
+    $("#msgSubmit").removeClass().addClass(msgClasses).text(msg).css("display", "block");
 }

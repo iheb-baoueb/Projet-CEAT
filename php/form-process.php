@@ -4,61 +4,65 @@ $errorMSG = "";
 
 // NAME
 if (empty($_POST["name"])) {
-    $errorMSG = "Name is required ";
+    $errorMSG = "Le nom est requis. ";
 } else {
     $name = $_POST["name"];
 }
 
+// COMPANY
+if (empty($_POST["company"])) {
+    $errorMSG .= "L'entreprise est requise. ";
+} else {
+    $company = $_POST["company"];
+}
+
 // EMAIL
 if (empty($_POST["email"])) {
-    $errorMSG .= "Email is required ";
+    $errorMSG .= "L'e-mail est requis. ";
 } else {
     $email = $_POST["email"];
 }
 
-// MSG SUBJECT
-if (empty($_POST["msg_subject"])) {
-    $errorMSG .= "Subject is required ";
+// PHONE
+if (empty($_POST["phone"])) {
+    $errorMSG .= "Le téléphone est requis. ";
 } else {
-    $msg_subject = $_POST["msg_subject"];
+    $phone = $_POST["phone"];
 }
-
 
 // MESSAGE
 if (empty($_POST["message"])) {
-    $errorMSG .= "Message is required ";
+    $errorMSG .= "Le message est requis. ";
 } else {
     $message = $_POST["message"];
 }
 
-
-$EmailTo = "armanmia7@gmail.com";
-$Subject = "New Message Received";
+$EmailTo = "contact@ceat-baouab.com";
+$Subject = "Nouvelle demande de contact - Site CEAT";
 
 // prepare email body text
 $Body = "";
-$Body .= "Name: ";
-$Body .= $name;
-$Body .= "\n";
-$Body .= "Email: ";
-$Body .= $email;
-$Body .= "\n";
-$Body .= "Subject: ";
-$Body .= $msg_subject;
-$Body .= "\n";
-$Body .= "Message: ";
-$Body .= $message;
-$Body .= "\n";
+$Body .= "Nom & Prénom: $name\n";
+$Body .= "Entreprise: $company\n";
+$Body .= "Email: $email\n";
+$Body .= "Téléphone: $phone\n\n";
+$Body .= "Message:\n$message\n";
+
+// headers
+$headers = "MIME-Version: 1.0" . "\r\n";
+$headers .= "Content-type:text/plain;charset=UTF-8" . "\r\n";
+$headers .= "From: Site Web CEAT <contact@ceat-baouab.com>" . "\r\n";
+$headers .= "Reply-To: $email" . "\r\n";
 
 // send email
-$success = mail($EmailTo, $Subject, $Body, "From:".$email);
+$success = mail($EmailTo, $Subject, $Body, $headers);
 
-// redirect to success page
-if ($success && $errorMSG == ""){
-   echo "success";
-}else{
-    if($errorMSG == ""){
-        echo "Something went wrong :(";
+// response to AJAX
+if ($success && $errorMSG == "") {
+    echo "success";
+} else {
+    if ($errorMSG == "") {
+        echo "Une erreur est survenue lors de l'envoi.";
     } else {
         echo $errorMSG;
     }
