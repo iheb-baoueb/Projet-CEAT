@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="keywords" content="Bootstrap, Parallax, Template, Registration, Landing">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="author" content="Grayrids">
-  <title>Mate - Parallax Website Template</title>
+  <meta name="description" content="CEAT Baouab, bureau d'études et d'ingénierie en Tunisie.">
+  <title>CEAT Baouab | Bureau d'études et d'ingénierie</title>
 
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="css/bootstrap.min.css">
@@ -21,6 +19,7 @@
   <link rel="stylesheet" href="css/slicknav.css">
   <link rel="stylesheet" href="css/animate.css">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/actualites.css">
   <link rel="stylesheet" href="css/responsive.css">
   <!-- Leaflet Map -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -34,9 +33,25 @@
     <!-- ===== Hero Background Slider ===== -->
     <div class="hero-slider">
       <div class="hero-slide active" style="background-image: url('img/slider/home.jpg')"></div>
-      <div class="hero-slide" style="background-image: url('img/slider/bg-1.jpeg')"></div>
-      <div class="hero-slide" style="background-image: url('img/slider/bg-2.png')"></div>
-      <div class="hero-slide" style="background-image: url('img/slider/bg-3.png')"></div>
+      <div class="hero-slide" style="background-image: url('img/slider/30.jpg')"></div>
+      <div class="hero-slide" style="background-image: url('img/slider/local_chaufferie.png')"></div>
+      <div class="hero-slide" style="background-image: url('img/slider/salle_operation.png')"></div>
+      <div class="hero-slide"
+        style="background-image: url('img/slider/WhatsApp%20Image%202026-05-03%20at%2018.14.20%20(1).jpeg')"></div>
+      <div class="hero-slide"
+        style="background-image: url('img/slider/WhatsApp%20Image%202026-05-03%20at%2018.14.20%20(2).jpeg')"></div>
+      <div class="hero-slide"
+        style="background-image: url('img/slider/WhatsApp%20Image%202026-05-03%20at%2018.14.20%20(3).jpeg')"></div>
+      <div class="hero-slide" style="background-image: url('img/slider/local_eau_glacee2.png')"></div>
+      <div class="hero-slide"
+        style="background-image: url('img/slider/WhatsApp%20Image%202026-05-03%20at%2018.14.20%20(4).jpeg')"></div>
+      <div class="hero-slide"
+        style="background-image: url('img/slider/WhatsApp%20Image%202026-05-03%20at%2018.14.20%20(5).jpeg')"></div>
+      <div class="hero-slide"
+        style="background-image: url('img/slider/WhatsApp%20Image%202026-05-03%20at%2018.14.20%20(6).jpeg')"></div>
+      <div class="hero-slide"
+        style="background-image: url('img/slider/WhatsApp%20Image%202026-05-03%20at%2018.14.20.jpeg')"></div>
+      <div class="hero-slide" style="background-image: url('img/slider/local_eau_glacee.png')"></div>
     </div>
     <!-- Dark Overlay -->
     <div class="hero-overlay"></div>
@@ -46,7 +61,7 @@
         <!-- Brand and toggle get grouped for better mobile display -->
         <div class="navbar-header">
           <a href="index.html" class="navbar-brand">
-            <img src="img/Ceat-logo.png" alt="Logo" style="max-height: 80px; width: auto;">
+            <img src="img/Ceat-logo.png" alt="CEAT Baouab">
           </a>
           <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar"
             aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,14 +73,37 @@
             <li class="nav-item">
               <a class="nav-link page-scroll" href="#hero-area">Accueil</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link page-scroll" href="#features">Présentation</a>
+            <!-- Présentation Dropdown -->
+            <li class="nav-item nav-dropdown">
+              <a class="nav-link page-scroll nav-dropdown-toggle" href="#features">Présentation <i
+                  class="lnr lnr-chevron-down nav-dd-arrow"></i></a>
+              <ul class="nav-submenu">
+                <li><a href="#features" data-open-gallery="agrements"><i class="lnr lnr-license"></i> Agréments &amp;
+                    Domaine d'intervention</a></li>
+                <li><a href="#features" data-open-gallery="formations"><i class="lnr lnr-graduation-hat"></i> Formations
+                    &amp; Stages</a></li>
+                <li><a href="#features" data-open-gallery="salons"><i class="lnr lnr-calendar-full"></i> Salons</a></li>
+                <li><a href="#features" data-open-gallery="map"><i class="lnr lnr-map-marker"></i> Lieux des Projets
+                    réalisés</a></li>
+              </ul>
             </li>
             <li class="nav-item">
               <a class="nav-link page-scroll" href="#services">Services</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link page-scroll" href="#references">Références</a>
+            <!-- Références Dropdown -->
+            <li class="nav-item nav-dropdown">
+              <a class="nav-link page-scroll nav-dropdown-toggle" href="#references">Références <i
+                  class="lnr lnr-chevron-down nav-dd-arrow"></i></a>
+              <ul class="nav-submenu">
+                <li><a href="#references" data-open-ref="civils"><i class="lnr lnr-apartment"></i> Projets Bâtiments
+                    Civils</a></li>
+                <li><a href="#references" data-open-ref="hospitalier"><i class="lnr lnr-heart-pulse"></i> Projets
+                    Hospitaliers</a></li>
+                <li><a href="#references" data-open-ref="industriels"><i class="lnr lnr-construction"></i> Projets
+                    Industriels</a></li>
+                <li><a href="#references" data-open-ref="residentiels"><i class="lnr lnr-home"></i> Projets
+                    Résidentiels</a></li>
+              </ul>
             </li>
             <li class="nav-item">
               <a class="nav-link page-scroll" href="#contact">Contact</a>
@@ -81,12 +119,24 @@
         </li>
         <li>
           <a class="page-scroll" href="#features">Présentation</a>
+          <ul>
+            <li><a href="#features" data-open-gallery="agrements">Agréments &amp; Domaine d'intervention</a></li>
+            <li><a href="#features" data-open-gallery="formations">Formations &amp; Stages</a></li>
+            <li><a href="#features" data-open-gallery="salons">Salons</a></li>
+            <li><a href="#features" data-open-gallery="map">Lieux des Projets réalisés</a></li>
+          </ul>
         </li>
         <li>
           <a class="page-scroll" href="#services">Services</a>
         </li>
         <li>
           <a class="page-scroll" href="#references">Références</a>
+          <ul>
+            <li><a href="#references" data-open-ref="civils">Projets Bâtiments Civils</a></li>
+            <li><a href="#references" data-open-ref="hospitalier">Projets Hospitaliers</a></li>
+            <li><a href="#references" data-open-ref="industriels">Projets Industriels</a></li>
+            <li><a href="#references" data-open-ref="residentiels">Projets Résidentiels</a></li>
+          </ul>
         </li>
         <li>
           <a class="page-scroll" href="#contact">Contact</a>
@@ -101,7 +151,7 @@
         <div class="col-md-10">
           <div class="contents text-center">
             <h1 class="wow fadeInDown" data-wow-duration="1000ms" data-wow-delay="0.5s">
-              Cabinet des Études <br> Aérauliques &amp; Thermiques
+              Cabinet des Études <br> Aérauliques & Thermiques
             </h1>
             <p class="lead wow fadeIn" data-wow-duration="1000ms" data-wow-delay="400ms">"Des solutions innovantes pour
               un environnement durable"</p>
@@ -111,51 +161,256 @@
               <span class="hero-dot" data-slide="1"></span>
               <span class="hero-dot" data-slide="2"></span>
               <span class="hero-dot" data-slide="3"></span>
+              <span class="hero-dot" data-slide="4"></span>
+              <span class="hero-dot" data-slide="5"></span>
+              <span class="hero-dot" data-slide="6"></span>
+              <span class="hero-dot" data-slide="7"></span>
+              <span class="hero-dot" data-slide="8"></span>
+              <span class="hero-dot" data-slide="9"></span>
+              <span class="hero-dot" data-slide="10"></span>
+              <span class="hero-dot" data-slide="11"></span>
+              <span class="hero-dot" data-slide="12"></span>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </header>
-  <!-- MOT DE L’INGENIEUR  Start -->
-  <div id="mot-ingenieur" class="section mot-ingenieur-section">
+  <section class="actualites-section" id="actualites">
     <div class="container">
-      <div class="section-header text-center">
-        <h2 class="section-title">MOT DE L’INGENIEUR CONSEIL</h2>
-        <hr class="lines">
-        <p class="section-subtitle">CEAT est un Cabinet des études Aérauliques et Thermiques, crée depuis l’année
-          <b>2000</b> par l’ingénieur conseil agréé <b>Mr. Afif BAOUAB</b>
-        </p>
+      <div class="actualites-heading">
+        <h2>Nos projets récents</h2>
+        <p>Quelques réalisations et projets suivis par les équipes CEAT.</p>
+      </div>
+      <div class="hero-floating-cards actualites-grid">
+      <!-- Card 1: FOYER IBN RACHIK -->
+      <div class="actualite-card card-float-1" data-actualite="foyer-ibn-rachik">
+        <div class="actualite-image-wrapper">
+          <img src="img/ACTUALITES/FOYER%20IBN%20RACHIK/1000027617.jpg" alt="Foyer Ibn Rachik" class="actualite-image">
+          <span class="actualite-img-count"><i class="lnr lnr-camera"></i> 8</span>
+          <div class="actualite-overlay">
+            <span class="actualite-view-btn">Voir détails</span>
+          </div>
+        </div>
+        <div class="actualite-content">
+          <span class="actualite-category-badge"><i class="lnr lnr-apartment"></i> Civil</span>
+          <h3 class="actualite-project-title">Foyer Ibn Rachik</h3>
+          <p class="actualite-description">Climatisation &amp; aération</p>
+        </div>
       </div>
 
-      <div class="row align-items-center">
-        <!-- Colonne gauche avec le texte -->
-        <div class="col-md-6">
-          <div class="engineer-text">
-            <p>Nous offrons une expérience et savoir-faire de plus de 20 ans dans le domaine de fluides dans les
-              bâtiments tertiaires, industriels, hospitaliers, hôteliers et les bâtiments civils .</p>
-            <p>Nous proposons un ensemble de prestations axées sur l’assistance technique et le développement de
-              l’économie d’énergie .</p>
-            <p>Ceci étant, nous sommes agréés par l’état depuis 2000, auditeur énergétique auprès de l’Agence Nationale
-              de Maitrise de l’Énergie depuis 2007, expert auprès les tribunaux et les assurances depuis 2008.</p>
-            <p>Notre Cabinet, intervient pour le compte de l’état, de collectivités publiques, des promoteurs
-              immobiliers et industriels, de nombreuses sociétés privées, et possède un large réseau de collaborateurs,
-              permettant d’offrir à nos clients les meilleures solutions, en effet, outre le personnel qualifié,
-              constitué des ingénieurs, des techniciens supérieurs, dessinateurs, afin de répondre aux besoins et
-              d’apporter pleine satisfaction au client.</p>
+      <!-- Card 2: IMMEUBLE RUSPINA -->
+      <div class="actualite-card card-float-2" data-actualite="immeuble-ruspina">
+        <div class="actualite-image-wrapper">
+          <img src="img/ACTUALITES/IMMEUBLE%20RUSPINA%20SNIT/WhatsApp%20Image%202026-01-29%20at%2014.58.55.jpeg"
+            alt="Immeuble Ruspina" class="actualite-image">
+          <span class="actualite-img-count"><i class="lnr lnr-camera"></i> 3</span>
+          <div class="actualite-overlay">
+            <span class="actualite-view-btn">Voir détails</span>
           </div>
         </div>
+        <div class="actualite-content">
+          <span class="actualite-category-badge"><i class="lnr lnr-home"></i> Résidentiel</span>
+          <h3 class="actualite-project-title">Immeuble Ruspina SNIT</h3>
+          <p class="actualite-description">Aérauliques &amp; thermiques</p>
+        </div>
+      </div>
 
-        <!-- Colonne droite avec l'image de l'ingénieur conseil -->
-        <div class="col-md-6">
-          <div class="engineer-image">
-            <img src="img/img-afif.JPG" alt="Ingénieur Conseil" class="img-fluid">
+      <!-- Card 3: USINE CUIRE LAAZIB -->
+      <div class="actualite-card card-float-3" data-actualite="usine-cuire">
+        <div class="actualite-image-wrapper">
+          <img src="img/ACTUALITES/USINE%20CUIRE%20LAAZIB/1000023733.jpg" alt="Usine Cuire Laazib"
+            class="actualite-image">
+          <span class="actualite-img-count"><i class="lnr lnr-camera"></i> 10</span>
+          <div class="actualite-overlay">
+            <span class="actualite-view-btn">Voir détails</span>
           </div>
         </div>
+        <div class="actualite-content">
+          <span class="actualite-category-badge"><i class="lnr lnr-construction"></i> Industriel</span>
+          <h3 class="actualite-project-title">Usine Cuire Laazib</h3>
+          <p class="actualite-description">Ventilation industrielle</p>
+        </div>
+      </div>
+
+      <!-- Card 4: PISCINE MUNICIPALE -->
+      <div class="actualite-card card-float-4" data-actualite="piscine-municipale">
+        <div class="actualite-image-wrapper">
+          <img src="img/ACTUALITES/PISCINE%20MUNICIPALE/WhatsApp Image 2026-01-29 at 14.59.36.jpeg"
+            alt="Piscine Municipale" class="actualite-image">
+          <span class="actualite-img-count"><i class="lnr lnr-camera"></i> 8</span>
+          <div class="actualite-overlay">
+            <span class="actualite-view-btn">Voir détails</span>
+          </div>
+        </div>
+        <div class="actualite-content">
+          <span class="actualite-category-badge"><i class="lnr lnr-apartment"></i> Civil</span>
+          <h3 class="actualite-project-title">Piscine Municipale</h3>
+          <p class="actualite-description">Climatisation &amp; traitement d'air</p>
+        </div>
+      </div>
+
+      <!-- Card 5: TRIBUNAL BOUHAJLA -->
+      <div class="actualite-card card-float-5" data-actualite="tribunal-bouhajla">
+        <div class="actualite-image-wrapper">
+          <img src="img/ACTUALITES/TRIBUNAL%20BOUHAJLA/WhatsApp%20Image%202026-01-13%20at%2016.53.54.jpeg"
+            alt="Tribunal Bouhajla" class="actualite-image">
+          <span class="actualite-img-count"><i class="lnr lnr-camera"></i> 6</span>
+          <div class="actualite-overlay">
+            <span class="actualite-view-btn">Voir détails</span>
+          </div>
+        </div>
+        <div class="actualite-content">
+          <span class="actualite-category-badge"><i class="lnr lnr-apartment"></i> Civil</span>
+          <h3 class="actualite-project-title">Tribunal Bouhajla</h3>
+          <p class="actualite-description">Études aérauliques complètes</p>
+        </div>
+      </div>
+
+      <!-- Card 6: MATERNITÉ DE BIZERTE -->
+      <div class="actualite-card card-float-6" data-actualite="maternite-bizerte">
+        <div class="actualite-image-wrapper">
+          <img src="img/ACTUALITES/MATERNITE%20DE%20BIZERTE/Maternité de Bizerte.png" alt="Maternité de Bizerte"
+            class="actualite-image">
+          <span class="actualite-img-count"><i class="lnr lnr-camera"></i> 5</span>
+          <div class="actualite-overlay">
+            <span class="actualite-view-btn">Voir détails</span>
+          </div>
+        </div>
+        <div class="actualite-content">
+          <span class="actualite-category-badge"><i class="lnr lnr-heart-pulse"></i> Hospitalier</span>
+          <h3 class="actualite-project-title">Maternité de Bizerte</h3>
+          <p class="actualite-description">Ventilation hospitalière</p>
+        </div>
+      </div>
+
+      <!-- Card 7: ATTESTATIONS & DOCUMENTS -->
+      <div class="actualite-card card-float-7" data-actualite="attestations-documents">
+        <div class="actualite-image-wrapper">
+          <img src="img/ACTUALITES/palais%20présidentiel%20Carthage.jpg" alt="Attestations &amp; Documents"
+            class="actualite-image">
+          <span class="actualite-img-count"><i class="lnr lnr-camera"></i> 7</span>
+          <div class="actualite-overlay">
+            <span class="actualite-view-btn">Voir détails</span>
+          </div>
+        </div>
+        <div class="actualite-content">
+          <span class="actualite-category-badge"><i class="lnr lnr-license"></i> Documents</span>
+          <h3 class="actualite-project-title">Attestations &amp; Documents</h3>
+          <p class="actualite-description">Documents &amp; Références</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+  </header>
+
+  <!-- MODAL ACTUALITÉ (PLEIN ÉCRAN PREMIUM) -->
+  <div id="actualite-modal" class="actualite-modal">
+    <div class="actualite-modal-content">
+      <button class="actualite-modal-close" aria-label="Fermer">&times;</button>
+
+      <div class="actualite-modal-header">
+        <h2 id="modal-project-title"></h2>
+        <span class="modal-image-counter" id="modal-image-counter">
+          <i class="lnr lnr-camera"></i>
+          <span id="counter-text">1 / 8</span>
+        </span>
+      </div>
+
+      <div class="actualite-carousel-wrapper">
+        <div class="actualite-carousel">
+          <div id="actualite-images-container" class="actualite-images-container">
+            <!-- Images seront injectées ici par JavaScript -->
+          </div>
+          <div class="carousel-progress" id="carousel-progress"></div>
+          <button class="carousel-nav carousel-prev" aria-label="Précédent">&#10094;</button>
+          <button class="carousel-nav carousel-next" aria-label="Suivant">&#10095;</button>
+        </div>
+        <div class="carousel-thumbnails" id="carousel-thumbnails">
+          <!-- Thumbnails injectées par JS -->
+        </div>
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+
+      <!-- Keyboard hints -->
+      <div class="modal-shortcuts">
+        <span class="shortcut-key"><kbd>←</kbd> <kbd>→</kbd> naviguer</span>
+        <span class="shortcut-key"><kbd>Esc</kbd> fermer</span>
       </div>
     </div>
   </div>
-  <!-- MOT DE L’INGENIEUR  End -->
+
+  <!-- MOT DE L'INGENIEUR  Start -->
+  <div id="mot-ingenieur" class="mot-ing-section">
+    <!-- Slider de fond -->
+    <div class="ing-bg-slider">
+      <div class="ing-bg-slide active" style="background-image: url('img/mot%20ing/photo1.JPG')"></div>
+      <div class="ing-bg-slide"
+        style="background-image: url('img/mot%20ing/WhatsApp%20Image%202026-05-02%20at%2010.25.54.jpeg')"></div>
+      <div class="ing-bg-slide"
+        style="background-image: url('img/mot%20ing/WhatsApp%20Image%202026-05-02%20at%2010.25.54%20(2).jpeg')"></div>
+      <div class="ing-bg-slide"
+        style="background-image: url('img/mot%20ing/WhatsApp%20Image%202026-05-03%20at%2018.14.20%20(7).jpeg')"></div>
+    </div>
+    <div class="ing-overlay"></div>
+
+    <div class="container ing-container">
+      <div class="row align-items-center">
+
+        <!-- Colonne texte -->
+        <div class="col-lg-6 col-md-12 order-lg-1 order-2">
+          <div class="ing-text-block">
+            <span class="ing-eyebrow"><i class="lnr lnr-pencil"></i> Mot de l'Ingénieur Conseil</span>
+            <h2 class="ing-title">Mr. Afif <span>BAOUAB</span></h2>
+            <p class="ing-subtitle">Ingénieur conseil agréé &mdash; Fondateur de CEAT depuis <strong>2000</strong></p>
+            <div class="ing-bar"></div>
+            <div class="ing-paragraphs">
+              <p>CEAT est un Cabinet d'études Aérauliques et Thermiques, créé en l'an 2000 par l'ingénieur-conseil
+                agréé, <strong>M. Afif BAOUAB</strong>.</p>
+              <p>Nous mettons à votre disposition une expérience et un savoir-faire de plus de <strong>25 ans</strong>
+                dans le domaine des fluides appliqués aux bâtiments tertiaires, industriels, hospitaliers, hôteliers
+                ainsi qu'aux bâtiments civils.</p>
+              <p>Nous proposons un ensemble de prestations axées sur l'assistance technique ainsi que sur le
+                développement de l'efficacité énergétique et de l'économie d'énergie.</p>
+              <p>À ce titre, notre cabinet est agréé par l'État depuis <strong>2000</strong>, auditeur énergétique
+                auprès de l'Agence Nationale pour la Maîtrise de l'Énergie depuis <strong>2007</strong>, ainsi qu'expert
+                auprès des tribunaux et des compagnies d'assurances depuis <strong>2008</strong>.</p>
+              <p>Notre cabinet intervient pour le compte de l'État, des collectivités publiques, des promoteurs
+                immobiliers et industriels, ainsi que de nombreuses sociétés privées. Il dispose également d'un large
+                réseau de collaborateurs permettant d'offrir à nos clients les meilleures solutions.</p>
+              <p>En effet, outre un personnel hautement qualifié composé d'ingénieurs, de techniciens supérieurs et de
+                dessinateurs, nous veillons à répondre efficacement aux besoins de nos clients et à leur apporter une
+                entière satisfaction.</p>
+            </div>
+            <!-- Dots -->
+            <div class="ing-dots-row">
+              <span class="ing-dot active" data-ing-slide="0"></span>
+              <span class="ing-dot" data-ing-slide="1"></span>
+              <span class="ing-dot" data-ing-slide="2"></span>
+              <span class="ing-dot" data-ing-slide="3"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne image -->
+        <div class="col-lg-6 col-md-12 order-lg-2 order-1">
+          <div class="ing-photo-block">
+            <div class="ing-photo-slider">
+              <img class="ing-photo-slide active" src="img/mot%20ing/photo1.JPG" alt="Mr. Afif BAOUAB">
+              <img class="ing-photo-slide" src="img/mot%20ing/WhatsApp%20Image%202026-05-02%20at%2010.25.54.jpeg"
+                alt="CEAT">
+              <img class="ing-photo-slide" src="img/mot%20ing/WhatsApp%20Image%202026-05-02%20at%2010.25.54%20(2).jpeg"
+                alt="CEAT">
+              <img class="ing-photo-slide" src="img/mot%20ing/WhatsApp%20Image%202026-05-03%20at%2018.14.20%20(7).jpeg"
+                alt="CEAT">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- MOT DE L'INGENIEUR  End -->
   <!-- Header Section End -->
 
   <!-- Présentation  Section Start -->
@@ -227,21 +482,41 @@
   </section>
   <!-- Features Section End -->
 
-  <!-- ===== GALLERY MODAL ===== -->
-  <div id="pres-gallery-modal" class="pres-modal-overlay" role="dialog" aria-modal="true">
-    <div class="pres-modal-box">
-      <button class="pres-modal-close" id="pres-modal-close" aria-label="Fermer">&times;</button>
-      <h3 class="pres-modal-title" id="pres-modal-title"></h3>
-      <div class="pres-gallery-viewer">
-        <button class="pres-nav-btn pres-prev" id="pres-prev" aria-label="Précédent">&#10094;</button>
-        <div class="pres-img-wrap">
-          <img id="pres-current-img" src="" alt="" />
-          <p class="pres-img-caption" id="pres-img-caption"></p>
+  <!-- ===== GALLERY MODAL (nouveau design plein écran) ===== -->
+  <div id="pres-gallery-modal" class="pres-fs-modal" role="dialog" aria-modal="true">
+
+    <!-- Bouton fermer -->
+    <button class="pres-fs-close" id="pres-modal-close" aria-label="Fermer">&times;</button>
+
+    <div class="pres-fs-layout">
+
+      <!-- GAUCHE : slider d'images automatique -->
+      <div class="pres-fs-left">
+        <div class="pres-fs-img-track" id="pres-fs-img-track">
+          <!-- images injectées par JS -->
         </div>
-        <button class="pres-nav-btn pres-next" id="pres-next" aria-label="Suivant">&#10095;</button>
+
+        <!-- Flèches navigation image -->
+        <button class="pres-fs-arr pres-fs-arr-prev" id="pres-prev" aria-label="Précédent">&#10094;</button>
+        <button class="pres-fs-arr pres-fs-arr-next" id="pres-next" aria-label="Suivant">&#10095;</button>
+
+        <!-- Compteur + dots -->
+        <div class="pres-fs-bottom">
+          <span class="pres-fs-counter" id="pres-counter"></span>
+          <div class="pres-fs-dots" id="pres-dots-nav"></div>
+        </div>
       </div>
-      <div class="pres-dots-nav" id="pres-dots-nav"></div>
-      <p class="pres-counter" id="pres-counter"></p>
+
+      <!-- DROITE : contenu textuel fixe -->
+      <div class="pres-fs-right">
+        <span class="pres-fs-eyebrow"><i class="lnr lnr-license"></i> Présentation CEAT</span>
+        <h2 class="pres-fs-title" id="pres-modal-title"></h2>
+        <div class="pres-fs-bar"></div>
+        <div class="pres-fs-text-body" id="pres-text-body">
+          <!-- contenu injecté par JS -->
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -267,64 +542,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Counter Section Start -->
-  <div class="counters section" data-stellar-background-ratio="0.5">
-    <div class="container">
-      <div class="row">
-
-        <div class="col-sm-6 col-md-3 col-lg-3">
-          <div class="facts-item">
-            <div class="icon">
-              <i class="lnr lnr-briefcase"></i>
-            </div>
-            <div class="fact-count">
-              <h3><span class="counter">45</span></h3>
-              <h4>Projets Réalisés</h4>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-sm-6 col-md-3 col-lg-3">
-          <div class="facts-item">
-            <div class="icon">
-              <i class="lnr lnr-user"></i>
-            </div>
-            <div class="fact-count">
-              <h3><span class="counter">35</span></h3>
-              <h4>Clients Satisfaits</h4>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-sm-6 col-md-3 col-lg-3">
-          <div class="facts-item">
-            <div class="icon">
-              <i class="lnr lnr-map-marker"></i>
-            </div>
-            <div class="fact-count">
-              <h3><span class="counter">14</span></h3>
-              <h4>Régions Couvertes</h4>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-sm-6 col-md-3 col-lg-3">
-          <div class="facts-item">
-            <div class="icon">
-              <i class="lnr lnr-graduation-hat"></i>
-            </div>
-            <div class="fact-count">
-              <h3><span class="counter">25</span></h3>
-              <h4>Années d'Expertise</h4>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-  <!-- Counter Section End -->
 
   <!-- Services Section Start -->
   <section id="services" class="section">
@@ -418,7 +635,7 @@
             <div class="ref-cat-content">
               <div class="ref-cat-icon"><i class="lnr lnr-apartment"></i></div>
               <h3>Projets<br>Bâtiments Civils</h3>
-              <p>9 projets réalisés</p>
+              <p>10 projets réalisés</p>
               <span class="ref-cat-cta">Explorer <i class="lnr lnr-arrow-right"></i></span>
             </div>
           </div>
@@ -504,7 +721,7 @@
           <div class="ref-proj-nav">
             <button class="ref-proj-arrow" id="ref-civil-prev-proj" aria-label="Projet précédent">&#10094;
               Précédent</button>
-            <span class="ref-proj-counter" id="ref-civil-counter">1 / 9</span>
+            <span class="ref-proj-counter" id="ref-civil-counter">1 / 10</span>
             <button class="ref-proj-arrow" id="ref-civil-next-proj" aria-label="Projet suivant">Suivant
               &#10095;</button>
           </div>
@@ -676,7 +893,7 @@
               </ul>
             </div>
             <div class="copyright">
-              <p>Tous droits réservés &copy; 2026 - CEAT Inginieur Conseil Baouab</p>
+              <p>Tous droits réservés &copy; 2027 - CEAT Inginieur Conseil Baouab</p>
             </div>
           </div>
         </div>
@@ -712,9 +929,7 @@
   <script src="js/jquery.slicknav.js"></script>
   <script src="js/wow.js"></script>
   <script src="js/jquery.vide.js"></script>
-  <script src="js/jquery.counterup.min.js"></script>
   <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/waypoints.min.js"></script>
   <script src="js/form-validator.min.js"></script>
   <script src="js/contact-form-script.js"></script>
   <script src="js/main.js"></script>
@@ -723,6 +938,8 @@
   <script src="js/presentation-gallery.js"></script>
   <script src="js/services-slider.js"></script>
   <script src="js/references.js"></script>
+  <script src="js/mot-ingenieur.js"></script>
+  <script src="js/actualites.js"></script>
 
 </body>
 

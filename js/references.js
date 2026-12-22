@@ -17,7 +17,17 @@
       icon: 'lnr-book',
       images: [
         "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/43.jpg",
-        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/44.jpg"
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/44.jpg",
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/1000027266.jpg",
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/1000027268.jpg",
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/1000027271.jpg",
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/15.jpg",
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/16.jpg",
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/17.jpg",
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/2.jpg",
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/3.jpg",
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/5.jpg",
+        "img/références/1-Projets Bâtiments Civils/BIBLIOTHEQUE/8.jpg"
       ],
       description: "Projet de rénovation des installations de chauffage, plomberie sanitaire et réseau d'incendie armé de la bibliothèque régionale de Monastir.",
       maitre: "Ministère de la Culture",
@@ -119,13 +129,31 @@
       etat: "Réceptionné en 2006"
     },
     {
+      id: 'piscine-tataouine',
+      title: 'Piscine Municipale de Tataouine',
+      icon: 'lnr-drop',
+      images: [
+        "img/références/1-Projets Bâtiments Civils/PISCINE TATAOUINE/WhatsApp Image 2026-05-11 at 09.49.06.jpeg",
+        "img/références/1-Projets Bâtiments Civils/PISCINE TATAOUINE/WhatsApp Image 2026-05-11 at 09.49.06 (1).jpeg",
+        "img/références/1-Projets Bâtiments Civils/PISCINE TATAOUINE/WhatsApp Image 2026-05-11 at 09.49.06 (2).jpeg",
+        "img/références/1-Projets Bâtiments Civils/PISCINE TATAOUINE/WhatsApp Image 2026-05-11 at 09.49.08.jpeg"
+      ],
+      description: "Construction d'une piscine municipale à Tataouine — installations de chauffage, traitement d'eau et plomberie sanitaire.",
+      maitre: "Ministère de la Jeunesse et du Sport",
+      budget: "—",
+      surface: "—",
+      architecte: "—",
+      ingenieur: "Afif Baouab",
+      etat: "En cours d'exécution"
+    },
+    {
       id: 'sidi-thabet',
       title: 'Institut Supérieur de Biotechnologie — Sidi Thabet',
       icon: 'lnr-heart-pulse',
       images: [
         "img/références/1-Projets Bâtiments Civils/Sidi Thabet/52.PNG"
       ],
-      description: "Construction de l'Institut Supérieur de Biotechnologie à Sidi Thabet — climatisation, chauffage, air comprimé, plomberie sanitaire, incendie armé et traitement d'air des laboratoires de microbiologie.",
+      description: "Construction de l'Institut Supérieur de Biotechnologie à Sidi Thabet — climatisation, chauffage, air comprimé, plomberie sanitaire, incendie armé et traitement d'air des laboratories de microbiologie.",
       maitre: "Ministère de l'Enseignement Supérieur",
       budget: "8 000 MD",
       surface: "—",
@@ -242,6 +270,7 @@
         "img/références/3-Projets Indistruels/60.jpg",
         "img/références/3-Projets Indistruels/61.jpg",
         "img/références/3-Projets Indistruels/62.jpg",
+        "img/références/3-Projets Indistruels/63.jpg",
         "img/références/3-Projets Indistruels/64.jpg"
       ],
       references: [
@@ -368,7 +397,9 @@
         "img/références/4-Projets Residentiels/70.jpg",
         "img/références/4-Projets Residentiels/71.jpg",
         "img/références/4-Projets Residentiels/72.jpg",
-        "img/références/4-Projets Residentiels/73.jpg"
+        "img/références/4-Projets Residentiels/73.jpg",
+        "img/références/4-Projets Residentiels/74.jpg",
+        "img/références/4-Projets Residentiels/75.jpg"
       ],
       references: [
         {
@@ -448,6 +479,44 @@
   var currentTypeKey = null;
 
   /* ─────────────────────────────────────────────────────────
+     AUTO-SLIDE TIMERS
+  ───────────────────────────────────────────────────────── */
+  var civilAutoSlideTimer = null;
+  var typeAutoSlideTimer = null;
+  var SLIDE_DURATION = 4000; // 4 seconds
+
+  function startCivilAutoSlide() {
+    stopCivilAutoSlide();
+    var p = civilProjects[civilCurrentProject];
+    if (p.images.length <= 1) return;
+    civilAutoSlideTimer = setInterval(function () {
+      civilImgIndex = (civilImgIndex + 1) % p.images.length;
+      renderCivilImage();
+    }, SLIDE_DURATION);
+  }
+
+  function stopCivilAutoSlide() {
+    if (civilAutoSlideTimer) clearInterval(civilAutoSlideTimer);
+    civilAutoSlideTimer = null;
+  }
+
+  function startTypeAutoSlide() {
+    stopTypeAutoSlide();
+    if (!currentTypeKey) return;
+    var data = typeGalleries[currentTypeKey];
+    if (data.images.length <= 1) return;
+    typeAutoSlideTimer = setInterval(function () {
+      typeImgIndex = (typeImgIndex + 1) % data.images.length;
+      renderTypeImage();
+    }, SLIDE_DURATION);
+  }
+
+  function stopTypeAutoSlide() {
+    if (typeAutoSlideTimer) clearInterval(typeAutoSlideTimer);
+    typeAutoSlideTimer = null;
+  }
+
+  /* ─────────────────────────────────────────────────────────
      CIVIL MODAL LOGIC
   ───────────────────────────────────────────────────────── */
   var civilModal = document.getElementById('ref-civil-modal');
@@ -463,6 +532,7 @@
       document.body.style.overflow = 'hidden';
       document.body.classList.add('modal-open');
     }
+    startCivilAutoSlide();
   }
 
   function closeCivilModal() {
@@ -471,6 +541,7 @@
       document.body.style.overflow = '';
       document.body.classList.remove('modal-open');
     }
+    stopCivilAutoSlide();
   }
 
   function renderCivilProject() {
@@ -498,6 +569,8 @@
     // Reset image
     civilImgIndex = 0;
     renderCivilImage();
+    // Restart auto-slide for the new project
+    startCivilAutoSlide();
   }
 
   function setMeta(id, val) {
@@ -539,7 +612,11 @@
     p.images.forEach(function (_, i) {
       var d = document.createElement('span');
       d.className = 'ref-img-dot' + (i === civilImgIndex ? ' active' : '');
-      d.addEventListener('click', function () { civilImgIndex = i; renderCivilImage(); });
+      d.addEventListener('click', function () {
+        civilImgIndex = i;
+        renderCivilImage();
+        startCivilAutoSlide(); // Reset timer on manual click
+      });
       container.appendChild(d);
     });
   }
@@ -550,7 +627,7 @@
     container.innerHTML = '';
     civilProjects.forEach(function (p, i) {
       var btn = document.createElement('button');
-      btn.className = 'ref-thumb-btn' + (i === 0 ? ' active' : '');
+      btn.className = 'ref-thumb-btn' + (i === civilCurrentProject ? ' active' : '');
       btn.setAttribute('data-index', i);
       btn.title = p.title;
       // Use first image as thumb if available
@@ -597,6 +674,7 @@
       document.body.style.overflow = 'hidden';
       document.body.classList.add('modal-open');
     }
+    startTypeAutoSlide();
   }
 
   function closeTypeModal() {
@@ -606,6 +684,7 @@
       document.body.classList.remove('modal-open');
     }
     currentTypeKey = null;
+    stopTypeAutoSlide();
   }
 
   function renderTypeImage() {
@@ -630,7 +709,11 @@
       imgs.forEach(function (_, i) {
         var d = document.createElement('span');
         d.className = 'ref-img-dot' + (i === typeImgIndex ? ' active' : '');
-        d.addEventListener('click', function () { typeImgIndex = i; renderTypeImage(); });
+        d.addEventListener('click', function () {
+          typeImgIndex = i;
+          renderTypeImage();
+          startTypeAutoSlide(); // Reset timer
+        });
         dotsEl.appendChild(d);
       });
     }
@@ -779,11 +862,13 @@
       var p = civilProjects[civilCurrentProject];
       civilImgIndex = (civilImgIndex - 1 + p.images.length) % p.images.length;
       renderCivilImage();
+      startCivilAutoSlide();
     });
     if (nextImg) nextImg.addEventListener('click', function () {
       var p = civilProjects[civilCurrentProject];
       civilImgIndex = (civilImgIndex + 1) % p.images.length;
       renderCivilImage();
+      startCivilAutoSlide();
     });
 
     // Type modal close
@@ -800,74 +885,16 @@
       var imgs = typeGalleries[currentTypeKey].images;
       typeImgIndex = (typeImgIndex - 1 + imgs.length) % imgs.length;
       renderTypeImage();
+      startTypeAutoSlide();
     });
     if (typeNextImg) typeNextImg.addEventListener('click', function () {
       if (!currentTypeKey) return;
       var imgs = typeGalleries[currentTypeKey].images;
       typeImgIndex = (typeImgIndex + 1) % imgs.length;
       renderTypeImage();
+      startTypeAutoSlide();
     });
 
-    // Keyboard navigation
-    document.addEventListener('keydown', function (e) {
-      if (civilModal && civilModal.classList.contains('active')) {
-        if (e.key === 'Escape') closeCivilModal();
-        if (e.key === 'ArrowRight') {
-          var p = civilProjects[civilCurrentProject];
-          if (p.images.length > 1) { civilImgIndex = (civilImgIndex + 1) % p.images.length; renderCivilImage(); }
-        }
-        if (e.key === 'ArrowLeft') {
-          var p = civilProjects[civilCurrentProject];
-          if (p.images.length > 1) { civilImgIndex = (civilImgIndex - 1 + p.images.length) % p.images.length; renderCivilImage(); }
-        }
-      }
-      if (typeModal && typeModal.classList.contains('active')) {
-        if (e.key === 'Escape') closeTypeModal();
-        if (e.key === 'ArrowRight' && currentTypeKey) {
-          var imgs = typeGalleries[currentTypeKey].images;
-          typeImgIndex = (typeImgIndex + 1) % imgs.length;
-          renderTypeImage();
-        }
-        if (e.key === 'ArrowLeft' && currentTypeKey) {
-          var imgs = typeGalleries[currentTypeKey].images;
-          typeImgIndex = (typeImgIndex - 1 + imgs.length) % imgs.length;
-          renderTypeImage();
-        }
-      }
-    });
-
-    // Touch swipe for civil image
-    var civilImgWrap = document.getElementById('ref-civil-img-wrap');
-    var touchStart = 0;
-    if (civilImgWrap) {
-      civilImgWrap.addEventListener('touchstart', function (e) { touchStart = e.changedTouches[0].screenX; }, { passive: true });
-      civilImgWrap.addEventListener('touchend', function (e) {
-        var diff = touchStart - e.changedTouches[0].screenX;
-        if (Math.abs(diff) > 50) {
-          var p = civilProjects[civilCurrentProject];
-          if (p.images.length > 1) {
-            civilImgIndex = diff > 0 ? (civilImgIndex + 1) % p.images.length : (civilImgIndex - 1 + p.images.length) % p.images.length;
-            renderCivilImage();
-          }
-        }
-      }, { passive: true });
-    }
-
-    // Touch swipe for type image
-    var typeImgWrap = document.getElementById('ref-type-img-wrap');
-    var touchStart2 = 0;
-    if (typeImgWrap) {
-      typeImgWrap.addEventListener('touchstart', function (e) { touchStart2 = e.changedTouches[0].screenX; }, { passive: true });
-      typeImgWrap.addEventListener('touchend', function (e) {
-        if (!currentTypeKey) return;
-        var diff = touchStart2 - e.changedTouches[0].screenX;
-        if (Math.abs(diff) > 50) {
-          var imgs = typeGalleries[currentTypeKey].images;
-          typeImgIndex = diff > 0 ? (typeImgIndex + 1) % imgs.length : (typeImgIndex - 1 + imgs.length) % imgs.length;
-          renderTypeImage();
-        }
-      }, { passive: true });
-    }
   });
 
 })();

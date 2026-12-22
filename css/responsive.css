@@ -14,9 +14,6 @@
   .pricing-table .pricing-details ul li {
     font-size: 12px;
   }
-  .counters .facts-item .fact-count h4 {
-    font-size: 14px;
-  }
   .single-team {
     margin-bottom: 30px;
   }
@@ -62,9 +59,6 @@
   }
   .pricing-table {
     margin-bottom: 15px;
-  }
-  .counters .facts-item {
-    margin-bottom: 30px;
   }
   .single-team {
     margin-bottom: 15px;

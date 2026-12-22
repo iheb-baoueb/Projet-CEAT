@@ -28,7 +28,13 @@ function submitForm() {
     $.ajax({
         type: "POST",
         url: "php/form-process.php",
-        data: "name=" + name + "&company=" + company + "&email=" + email + "&phone=" + phone + "&message=" + message,
+        data: {
+            name: name,
+            company: company,
+            email: email,
+            phone: phone,
+            message: message
+        },
         success: function (text) {
             if (text == "success") {
                 formSuccess();
@@ -39,9 +45,12 @@ function submitForm() {
             // Re-enable button
             submitBtn.prop("disabled", false).text(originalBtnText);
         },
-        error: function () {
+        error: function (xhr) {
             formError();
-            submitMSG(false, "Erreur réseau. Veuillez réessayer.");
+            var errorMessage = xhr.status === 500
+                ? "Le serveur ne peut pas envoyer le message. Le service SMTP doit être configuré."
+                : (xhr.responseText || "Erreur réseau. Veuillez réessayer.");
+            submitMSG(false, errorMessage);
             submitBtn.prop("disabled", false).text(originalBtnText);
         }
     });

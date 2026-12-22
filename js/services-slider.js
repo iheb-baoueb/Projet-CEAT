@@ -9,8 +9,18 @@
   if (!slider) return;
 
   var images = [
-    '30.jpg', '32.png', '33.png', '34.png', '35.png', '36.png', 
-    '37.png', '38.png', '39.png', '40.png', '41.png', '42.png', '45.png'
+    '30.jpg', 
+    'Local Chaufferie.png', 
+    'Salle d\'opération.png', 
+    'local eau glacee.png', 
+    'local eau glacee2.png',
+    'WhatsApp Image 2026-05-03 at 18.14.20 (1).jpeg',
+    'WhatsApp Image 2026-05-03 at 18.14.20 (2).jpeg',
+    'WhatsApp Image 2026-05-03 at 18.14.20 (3).jpeg',
+    'WhatsApp Image 2026-05-03 at 18.14.20 (4).jpeg',
+    'WhatsApp Image 2026-05-03 at 18.14.20 (5).jpeg',
+    'WhatsApp Image 2026-05-03 at 18.14.20 (6).jpeg',
+    'WhatsApp Image 2026-05-03 at 18.14.20.jpeg'
   ];
 
   var slides = [];

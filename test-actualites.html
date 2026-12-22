@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Actualités API</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #1a46b4; margin-bottom: 20px; }
+        .project { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .project h3 { color: #61D2B4; margin-bottom: 10px; }
+        .images { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+        .images img { width: 100%; height: auto; border-radius: 4px; object-fit: cover; }
+        .error { color: red; font-weight: bold; padding: 10px; background: #ffe0e0; border-radius: 4px; }
+        .success { color: green; font-weight: bold; padding: 10px; background: #e0ffe0; border-radius: 4px; }
+        .loading { color: blue; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test de l'API Actualités</h1>
+        <div id="status" class="loading">Chargement des données...</div>
+        <div id="content"></div>
+    </div>
+
+    <script>
+        async function loadActualites() {
+            const statusDiv = document.getElementById('status');
+            const contentDiv = document.getElementById('content');
+            
+            try {
+                const response = await fetch('php/get-actualites.php');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (Object.keys(data).length === 0) {
+                    throw new Error('Aucun projet trouvé');
+                }
+                
+                statusDiv.innerHTML = `<div class="success">✅ API chargée avec succès! (${Object.keys(data).length} projets)</div>`;
+                
+                let html = '';
+                for (const [id, project] of Object.entries(data)) {
+                    html += `
+                        <div class="project">
+                            <h3>${project.title}</h3>
+                            <p><strong>ID:</strong> ${project.id}</p>
+                            <p><strong>Images:</strong> ${project.count || project.images.length}</p>
+                            <div class="images">
+                                ${project.images.slice(0, 3).map(img => `
+                                    <img src="${img}" alt="${project.title}" onerror="this.style.border='2px solid red'; this.title='Erreur de chargement';" />
+                                `).join('')}
+                            </div>
+                            ${project.count > 3 ? `<p><em>... et ${project.count - 3} autres images</em></p>` : ''}
+                        </div>
+                    `;
+                }
+                
+                contentDiv.innerHTML = html;
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="error">❌ Erreur: ${error.message}</div><p>Conseil: Assurez-vous que le serveur PHP est actif (ex: php -S localhost:8000)</p>`;
+                console.error('Erreur complète:', error);
+            }
+        }
+        
+        loadActualites();
+    </script>
+</body>
+</html>
